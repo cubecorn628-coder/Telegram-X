@@ -8,6 +8,7 @@ import java.util.*
 plugins {
   id(libs.plugins.android.application.get().pluginId)
   alias(libs.plugins.kotlin.android)
+  alias(libs.plugins.kotlin.compose.compiler)
   id("tgx-config")
   id("tgx-module")
 }
@@ -242,6 +243,7 @@ android {
   }
 
   buildFeatures {
+    compose = true
     buildConfig = true
   }
 
@@ -468,6 +470,13 @@ gradle.projectsEvaluated {
 }
 
 dependencies {
+  implementation(platform(libs.androidx.compose.bom))
+  implementation(libs.androidx.compose.ui)
+  implementation(libs.androidx.compose.material3)
+  implementation(libs.androidx.compose.ui.tooling.preview)
+  debugImplementation(libs.androidx.compose.ui.tooling)
+  implementation(libs.androidx.activity.compose)
+
   implementation(project(":extension:${config.extension}"))
   // TDLib: https://github.com/tdlib/td/blob/master/CHANGELOG.md
   implementation(project(":tdlib"))
